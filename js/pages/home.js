@@ -120,7 +120,7 @@ async function loadFeaturedTours() {
         container.innerHTML = tours.map(tour => `
             <div class="card tour-card">
                 <div class="tour-thumbnail-wrapper">
-                    <img src="${tour.thumbnail_url}" alt="${tour.title}" loading="lazy" />
+                    <img src="${tour.thumbnail_url}" alt="${tour.title}" loading="lazy" onerror="this.onerror=null; this.src='images/tours/tour-danang.jpg';" />
                     <div class="tour-badge-top-left">
                         <span class="badge badge-dark">${tour.duration_days}N${tour.duration_nights}Đ</span>
                     </div>
@@ -167,7 +167,7 @@ async function loadAirlinePartners() {
         const airlines = await flightService.getAirlines();
         container.innerHTML = airlines.map(airline => `
             <div class="partner-card" onclick="window.location.href='flights.html?airline=${airline.id}'" title="Tìm chuyến bay ${airline.name}">
-                <img src="${airline.logo_url}" alt="${airline.name}" class="partner-logo" />
+                <img src="${airline.logo_url}" alt="${airline.name}" class="partner-logo" onerror="this.onerror=null; this.src='images/airlines/vietjet.svg';" />
                 <div class="partner-info">
                     <h5>${airline.name}</h5>
                     <span>Mã: ${airline.code}</span>

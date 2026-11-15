@@ -1,5 +1,5 @@
 /**
- * schema.js - Cấu trúc DDL tạo bảng SQLite
+ * schema.js - Cấu trúc DDL tạo bảng SQLite (Bổ sung Google Map, RBAC Vai Trò & Phân Quyền)
  */
 export const SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS airlines (
@@ -51,6 +51,7 @@ CREATE TABLE IF NOT EXISTS tours (
     departure_airport TEXT NOT NULL DEFAULT 'SGN',
     is_featured INTEGER NOT NULL DEFAULT 0,
     overview TEXT,
+    map_url TEXT,
     FOREIGN KEY (airline_id) REFERENCES airlines(id)
 );
 
@@ -99,5 +100,48 @@ CREATE TABLE IF NOT EXISTS order_items (
     unit_price INTEGER NOT NULL,
     subtotal INTEGER NOT NULL,
     FOREIGN KEY (order_id) REFERENCES orders(id)
+);
+
+-- ====================================================================
+-- BẢNG GOOGLE MAP LOCATIONS (Phòng vé, trụ sở, điểm đến)
+-- ====================================================================
+CREATE TABLE IF NOT EXISTS map_locations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    category TEXT NOT NULL DEFAULT 'office', -- 'office' | 'airport' | 'destination'
+    address TEXT NOT NULL,
+    phone TEXT,
+    embed_url TEXT NOT NULL,
+    lat REAL,
+    lng REAL,
+    is_active INTEGER NOT NULL DEFAULT 1,
+    display_order INTEGER NOT NULL DEFAULT 0
+);
+
+-- ====================================================================
+-- BẢNG RBAC: VAI TRÒ & PHÂN QUYỀN (Roles & Permissions)
+-- ====================================================================
+CREATE TABLE IF NOT EXISTS admin_roles (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    code TEXT UNIQUE NOT NULL,
+    name TEXT NOT NULL,
+    description TEXT,
+    badge_color TEXT DEFAULT 'gradient-red',
+    permissions TEXT NOT NULL -- JSON Array chuỗi quyền
+);
+
+-- ====================================================================
+-- BẢNG NGƯỜI DÙNG QUẢN TRỊ (Admin Users)
+-- ====================================================================
+CREATE TABLE IF NOT EXISTS admin_users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT UNIQUE NOT NULL,
+    full_name TEXT NOT NULL,
+    password TEXT NOT NULL DEFAULT '123456',
+    role_id INTEGER NOT NULL,
+    avatar TEXT,
+    status TEXT NOT NULL DEFAULT 'ACTIVE', -- 'ACTIVE' | 'LOCKED'
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (role_id) REFERENCES admin_roles(id)
 );
 `;

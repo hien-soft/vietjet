@@ -6,6 +6,7 @@ import { cartService } from '../services/cartService.js';
 import { renderHeader } from '../components/header.js';
 import { renderFooter } from '../components/footer.js';
 import { showToast } from '../components/notification.js';
+import { renderCompactDestinationWeather } from '../components/weatherWidget.js';
 
 let currentFlight = null;
 
@@ -40,7 +41,7 @@ async function loadFlightDetails(id) {
             <div class="flight-overview-box">
                 <div class="flight-header-info">
                     <div class="airline-badge-large">
-                        <img src="${currentFlight.airline_logo}" alt="${currentFlight.airline_name}" />
+                        <img src="${currentFlight.airline_logo}" alt="${currentFlight.airline_name}" onerror="this.onerror=null; this.src='images/airlines/vietjet.svg';" />
                         <div>
                             <h2 style="font-size: 1.4rem; margin-bottom: 2px;">${currentFlight.airline_name}</h2>
                             <span style="color: #6c757d; font-weight: 600;">Mã chuyến bay: ${currentFlight.flight_number}</span>
@@ -75,6 +76,9 @@ async function loadFlightDetails(id) {
                         <div class="terminal">${currentFlight.arr_airport_name}</div>
                     </div>
                 </div>
+
+                <!-- Widget Thời Tiết Điểm Đến -->
+                <div id="flight-dest-weather-container"></div>
 
                 <!-- Thông số tàu bay & tiện ích -->
                 <div class="specs-grid">
@@ -179,6 +183,11 @@ async function loadFlightDetails(id) {
         document.getElementById('btn-select-business').addEventListener('click', () => {
             selectTicketClass('business', currentFlight.price_business);
         });
+
+        // Tự động nạp thời tiết tại sân bay điểm đến
+        if (currentFlight.arr_city) {
+            renderCompactDestinationWeather('flight-dest-weather-container', currentFlight.arr_city);
+        }
 
     } catch (err) {
         console.error('Lỗi khi nạp chi tiết chuyến bay:', err);

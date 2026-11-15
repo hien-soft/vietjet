@@ -179,7 +179,7 @@ async function fetchAndRenderFlights() {
                 <div class="flight-card-horizontal">
                     <!-- Cột 1: Hãng bay & Mã hiệu -->
                     <div class="airline-col">
-                        <img src="${flight.airline_logo}" alt="${flight.airline_name}" class="airline-thumb" />
+                        <img src="${flight.airline_logo}" alt="${flight.airline_name}" class="airline-thumb" onerror="this.onerror=null; this.src='images/airlines/vietjet.svg';" />
                         <div class="airline-details">
                             <h4>${flight.airline_name}</h4>
                             <span class="flight-no">${flight.flight_number}</span>

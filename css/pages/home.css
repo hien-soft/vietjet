@@ -1,19 +1,19 @@
 /**
- * home.css - Định dạng riêng cho Trang Chủ Vietjet
+ * home.css - Định dạng riêng cho Trang Chủ Vietjet (Gradient Edition)
  */
 
 /* ====================================================================
-   HERO BANNER & SEARCH BOX
+   HERO BANNER & SEARCH BOX VỚI GRADIENT SẮC NÉT
    ==================================================================== */
 .hero-section {
     position: relative;
-    min-height: 520px;
-    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.55)), url('../../images/plane.jpg');
+    min-height: 540px;
+    background: linear-gradient(135deg, rgba(238, 29, 35, 0.88) 0%, rgba(185, 28, 28, 0.90) 45%, rgba(15, 23, 42, 0.94) 100%), url('../../images/plane.jpg');
     background-size: cover;
     background-position: center;
     display: flex;
     align-items: center;
-    padding: 60px 0;
+    padding: 68px 0;
 }
 
 .hero-content {
@@ -23,35 +23,58 @@
 .hero-title-box {
     text-align: center;
     color: #fff;
-    margin-bottom: 28px;
+    margin-bottom: 32px;
 }
 
 .hero-title-box h1 {
-    font-size: 2.4rem;
+    font-size: 2.6rem;
     color: #fff;
-    margin-bottom: 8px;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    margin-bottom: 10px;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    letter-spacing: -0.5px;
+}
+
+.hero-title-box h1 span.gold-highlight {
+    background: var(--grad-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    display: inline-block;
 }
 
 .hero-title-box p {
-    font-size: 1.1rem;
-    opacity: 0.95;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    font-size: 1.15rem;
+    opacity: 0.96;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    max-width: 680px;
+    margin: 0 auto;
 }
 
-/* Hộp Tìm Kiếm Nổi */
+/* Hộp Tìm Kiếm Nổi Hiện Đại */
 .search-card {
     background: #ffffff;
     border-radius: var(--radius-xl);
-    padding: 24px 28px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 26px 30px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.search-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--grad-border-brand);
 }
 
 .trip-type-selector {
     display: flex;
-    gap: 24px;
-    margin-bottom: 20px;
+    gap: 28px;
+    margin-bottom: 22px;
     padding-bottom: 14px;
     border-bottom: 1px solid var(--color-border);
 }
@@ -60,15 +83,20 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     font-size: 15px;
+    transition: var(--transition);
 }
 
 .trip-type-label input[type="radio"] {
     accent-color: var(--color-primary);
     width: 18px;
     height: 18px;
+}
+
+.trip-type-label:hover {
+    color: var(--color-primary);
 }
 
 .search-fields-grid {
@@ -87,8 +115,8 @@
 }
 
 .swap-btn {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: var(--radius-full);
     border: 1px solid var(--color-border);
     background: #fff;
@@ -98,10 +126,12 @@
     align-items: center;
     justify-content: center;
     transition: var(--transition);
+    box-shadow: var(--shadow-sm);
 }
 
 .swap-btn:hover {
-    background: var(--color-primary-light);
+    background: var(--grad-primary-soft);
+    border-color: var(--color-primary-border);
     transform: rotate(180deg);
 }
 
@@ -111,7 +141,7 @@
 
 .search-submit-btn {
     height: 44px;
-    padding: 0 24px;
+    padding: 0 28px;
     font-size: 15px;
     font-weight: 700;
 }
@@ -120,7 +150,7 @@
    8 TOUR DU LỊCH NỔI BẬT
    ==================================================================== */
 .featured-tours-section {
-    padding: 60px 0;
+    padding: 68px 0;
     background: #fff;
 }
 
@@ -128,10 +158,10 @@
    ĐỐI TÁC HÃNG HÀNG KHÔNG
    ==================================================================== */
 .partners-section {
-    padding: 50px 0;
-    background: var(--color-bg-alt);
-    border-top: 1px solid var(--color-border);
-    border-bottom: 1px solid var(--color-border);
+    padding: 56px 0;
+    background: var(--grad-primary-soft);
+    border-top: 1px solid var(--color-primary-border);
+    border-bottom: 1px solid var(--color-primary-border);
 }
 
 .partners-grid {
@@ -152,13 +182,14 @@
     gap: 14px;
     cursor: pointer;
     transition: var(--transition);
-    min-width: 200px;
+    min-width: 210px;
+    box-shadow: var(--shadow-sm);
 }
 
 .partner-card:hover {
     border-color: var(--color-primary);
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(238, 29, 35, 0.15);
 }
 
 .partner-logo {
@@ -191,6 +222,7 @@
 }
 
 @media (max-width: 600px) {
+    .hero-title-box h1 { font-size: 1.9rem; }
     .search-fields-grid {
         grid-template-columns: 1fr;
     }

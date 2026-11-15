@@ -45,9 +45,40 @@ Một email gửi từ nvhai061993@gmail đến email của khách hàng.
 
 Đầu tiên, hãy tạo các file .SQL để tạo database cho SQLite. Bỏ vào folder sqlite
 
-
-----------------------------------------------------------
-
+=================================================================================
 
 Tôi đã tạo database trên SQLite
 Hãy tạo website dựa theo các file .MD, lấy dữ liệu từ file vietjet.db
+Hình ảnh nhẹ & đẹp từ internet
+
+=================================================================================
+
+Chuyển toàn bộ code này qua màu Gradient ,  
+Bổ sung google map và chỉnh sửa Map trong trang admin
+Quản lý vai trò và phân quyền trong trang admin 
+
+=================================================================================
+
+Hoc tiếp theo
+
+
+Mở lại bài Vietjet
+
+Prompt 1: hãy đọc toàn bộ project
+
+Prompt 2:
+Tôi muốn thêm tính năng hiển thị thời tiết hiện tại theo tên thành phố vào ứng dụng của mình.
+Hãy dùng Open-Meteo (API thời tiết miễn phí, không cần đăng ký) để lấy dữ liệu.
+Viết logic gọi API ở phía backend, trả về nhiệt độ và mô tả thời tiết ngắn gọn cho frontend hiển thị.
+Xử lý trường hợp không tìm thấy thành phố hoặc API phản hồi chậm.
+
+Prompt 3:
+
+Tôi đã đăng ký tài khoản OpenWeatherMap và có API Key, đã lưu vào file .env với tên OPENWEATHER_API_KEY.
+Hãy viết logic gọi API OpenWeatherMap ở phía backend để lấy thời tiết 7 ngày tới theo tên thành phố, đọc API Key từ .env chứ không hardcode.
+Trả kết quả về frontend dưới dạng danh sách 7 ngày kèm nhiệt độ và biểu tượng thời tiết.
+
+
+
+
+

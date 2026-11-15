@@ -1,11 +1,12 @@
 /**
- * tour-detail.js - Logic điều khiển trang Chi Tiết Tour & Lịch Trình Từng Ngày
+ * tour-detail.js - Logic điều khiển trang Chi Tiết Tour, Lịch Trình & Google Maps Điểm Đến
  */
 import { tourService } from '../services/tourService.js';
 import { cartService } from '../services/cartService.js';
 import { renderHeader } from '../components/header.js';
 import { renderFooter } from '../components/footer.js';
 import { showToast } from '../components/notification.js';
+import { renderCompactDestinationWeather } from '../components/weatherWidget.js';
 
 let currentTour = null;
 let currentQuantity = 1;
@@ -38,19 +39,26 @@ async function loadTourDetails(id) {
             return;
         }
 
+        // Xác định link Google Maps Embed và Direct search link
+        const mapEmbedSrc = currentTour.map_url && currentTour.map_url.trim().length > 0
+            ? currentTour.map_url.trim()
+            : `https://maps.google.com/maps?q=${encodeURIComponent(currentTour.destination || currentTour.title)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+        
+        const directMapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(currentTour.destination || currentTour.title)}`;
+
         container.innerHTML = `
             <div class="tour-detail-grid">
                 
-                <!-- CỘT TRÁI: THÔNG TIN TỔNG QUAN & LỊCH TRÌNH -->
+                <!-- CỘT TRÁI: THÔNG TIN TỔNG QUAN, LỊCH TRÌNH & GOOGLE MAPS -->
                 <div class="tour-main-content">
                     <div class="tour-hero-img-box">
-                        <img src="${currentTour.thumbnail_url}" alt="${currentTour.title}" />
+                        <img src="${currentTour.thumbnail_url}" alt="${currentTour.title}" onerror="this.onerror=null; this.src='images/tours/tour-danang.jpg';" />
                     </div>
 
                     <div class="tour-body-padding">
                         <div class="tour-header-titles">
                             <span class="badge badge-primary" style="margin-bottom: 8px;">
-                                ${currentTour.destination}
+                                📍 ${currentTour.destination}
                             </span>
                             <h1>${currentTour.title}</h1>
                             <p style="color: #6c757d; font-size: 15px; line-height: 1.6;">
@@ -78,6 +86,9 @@ async function loadTourDetails(id) {
                             </div>
                         </div>
 
+                        <!-- Widget Thời Tiết Điểm Đến Tour -->
+                        <div id="tour-dest-weather-container"></div>
+
                         <!-- Lịch trình chuyến đi chi tiết -->
                         <div class="itinerary-section">
                             <h2 style="font-size: 1.5rem; margin-bottom: 8px;">Lịch Trình Chuyến Đi Chi Tiết</h2>
@@ -98,6 +109,42 @@ async function loadTourDetails(id) {
                                         </div>
                                     </div>
                                 `).join('') : '<p class="text-muted">Đang cập nhật chi tiết các ngày...</p>'}
+                            </div>
+                        </div>
+
+                        <!-- BẢN ĐỒ GOOGLE MAPS ĐIỂM ĐẾN KHÁM PHÁ -->
+                        <div class="tour-map-card">
+                            <div class="tour-map-header">
+                                <div>
+                                    <h3 class="flex items-center gap-2">
+                                        <span>🗺️</span>
+                                        <span>Bản Đồ Điểm Đến & Khám Phá (Google Maps)</span>
+                                    </h3>
+                                    <span style="font-size: 13px; color: #64748b;">
+                                        Địa danh khám phá: <strong>${currentTour.destination}</strong>
+                                    </span>
+                                </div>
+                                <a href="${directMapLink}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                                    Mở Trên Google Maps ↗
+                                </a>
+                            </div>
+
+                            <div class="tour-map-container">
+                                <iframe 
+                                    src="${mapEmbedSrc}" 
+                                    title="Google Maps ${currentTour.destination}"
+                                    loading="lazy" 
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+
+                            <div class="tour-map-info-box">
+                                <div>
+                                    <strong>📍 Điểm đến:</strong> ${currentTour.destination}
+                                </div>
+                                <div style="font-size: 12px; color: #64748b;">
+                                    💡 Bản đồ tương tác trực tuyến: Bạn có thể phóng to, thu nhỏ và tìm đường đi trực tiếp.
+                                </div>
                             </div>
                         </div>
 
@@ -204,6 +251,12 @@ async function loadTourDetails(id) {
                 showToast('Lỗi khi thêm tour vào giỏ hàng!', 'error');
             }
         });
+
+        // Tự động nạp thông tin thời tiết tại điểm đến của tour
+        if (currentTour.destination) {
+            const destCity = currentTour.destination.split('-')[0].trim();
+            renderCompactDestinationWeather('tour-dest-weather-container', destCity);
+        }
 
     } catch (err) {
         console.error('Lỗi nạp chi tiết tour:', err);

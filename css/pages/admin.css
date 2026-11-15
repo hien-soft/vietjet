@@ -1,5 +1,6 @@
 /**
  * admin.css - Giao diện Quản Trị Viên (Admin Portal) Vietjet Travel
+ * Gradient Edition + Google Maps + RBAC Phân Quyền
  */
 
 .admin-layout {
@@ -9,15 +10,18 @@
 }
 
 /* ====================================================================
-   1. ADMIN SIDEBAR
+   1. ADMIN SIDEBAR VỚI DEEP LUXURY GRADIENT
    ==================================================================== */
 .admin-sidebar {
-    width: 260px;
-    background-color: #1e293b;
+    width: 270px;
+    background: var(--grad-sidebar);
     color: #f8fafc;
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+    position: relative;
+    z-index: 100;
 }
 
 .admin-brand {
@@ -25,27 +29,32 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .admin-brand img {
     height: 38px;
     background: #fff;
     padding: 2px 6px;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .admin-brand-text h3 {
     color: #fff;
     font-size: 16px;
     margin: 0;
+    font-weight: 700;
 }
 
 .admin-brand-text span {
     font-size: 11px;
-    color: #94a3b8;
+    background: var(--grad-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
 }
 
 .admin-nav {
@@ -62,27 +71,29 @@
     gap: 12px;
     padding: 12px 16px;
     border-radius: var(--radius-md);
-    color: #cbd5e1;
+    color: #94a3b8;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     transition: var(--transition);
+    position: relative;
 }
 
 .admin-nav-item:hover {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.07);
     color: #fff;
+    transform: translateX(3px);
 }
 
 .admin-nav-item.active {
-    background-color: var(--color-primary);
+    background: var(--grad-primary);
     color: #fff;
-    box-shadow: 0 4px 12px rgba(238, 29, 35, 0.35);
+    box-shadow: 0 6px 18px rgba(238, 29, 35, 0.4);
 }
 
 .admin-nav-footer {
     padding: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* ====================================================================
@@ -96,13 +107,25 @@
 }
 
 .admin-topbar {
-    height: 70px;
+    height: 72px;
     background-color: #fff;
     border-bottom: 1px solid #e2e8f0;
     padding: 0 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    position: relative;
+}
+
+.admin-topbar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--grad-border-brand);
 }
 
 .topbar-left {
@@ -127,7 +150,38 @@
 .topbar-right {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
+}
+
+/* User profile tag in topbar */
+.user-profile-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.user-profile-badge:hover {
+    background: #fff;
+    border-color: var(--color-primary-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.user-avatar-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background: var(--grad-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
 }
 
 .admin-body {
@@ -136,51 +190,63 @@
 }
 
 /* ====================================================================
-   3. STATS CARDS (DASHBOARD)
+   3. STATS CARDS (DASHBOARD VỚI GRADIENT VIVID)
    ==================================================================== */
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
     margin-bottom: 32px;
 }
 
 .stat-card {
     background: #fff;
-    border-radius: var(--radius-lg);
-    padding: 24px;
+    border-radius: var(--radius-xl);
+    padding: 22px;
     border: 1px solid #e2e8f0;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 16px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
 }
 
 .stat-icon {
-    width: 54px;
-    height: 54px;
+    width: 52px;
+    height: 52px;
     border-radius: var(--radius-lg);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 24px;
+    flex-shrink: 0;
+    color: #fff;
 }
 
-.stat-icon.red { background: #fee2e2; color: #dc2626; }
-.stat-icon.blue { background: #dbeafe; color: #2563eb; }
-.stat-icon.green { background: #dcfce7; color: #16a34a; }
-.stat-icon.yellow { background: #fef3c7; color: #d97706; }
+.stat-icon.red { background: var(--grad-stat-red); box-shadow: 0 4px 12px rgba(238, 29, 35, 0.3); }
+.stat-icon.blue { background: var(--grad-stat-blue); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); }
+.stat-icon.green { background: var(--grad-stat-green); box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); }
+.stat-icon.yellow { background: var(--grad-stat-amber); box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3); }
+.stat-icon.purple { background: var(--grad-stat-purple); box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3); }
 
 .stat-info .stat-label {
     font-size: 13px;
     color: #64748b;
     margin-bottom: 4px;
     display: block;
+    font-weight: 500;
 }
 
 .stat-info .stat-number {
-    font-size: 1.6rem;
-    font-weight: 700;
+    font-size: 1.55rem;
+    font-weight: 800;
     color: #0f172a;
 }
 
@@ -191,13 +257,13 @@
     background: #fff;
     border-radius: var(--radius-xl);
     border: 1px solid #e2e8f0;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
     overflow: hidden;
     margin-bottom: 32px;
 }
 
 .admin-card-header {
-    padding: 20px 24px;
+    padding: 20px 26px;
     border-bottom: 1px solid #e2e8f0;
     display: flex;
     align-items: center;
@@ -208,6 +274,7 @@
 .admin-card-header h3 {
     font-size: 1.15rem;
     margin: 0;
+    font-weight: 700;
 }
 
 .admin-table {
@@ -217,7 +284,7 @@
 
 .admin-table th {
     background: #f8fafc;
-    padding: 12px 20px;
+    padding: 14px 20px;
     font-size: 12px;
     font-weight: 700;
     color: #475569;
@@ -228,7 +295,7 @@
 }
 
 .admin-table td {
-    padding: 14px 20px;
+    padding: 15px 20px;
     border-bottom: 1px solid #f1f5f9;
     font-size: 14px;
     color: #334155;
@@ -255,6 +322,13 @@
 
 .btn-icon:hover {
     background: #f1f5f9;
+    transform: scale(1.05);
+}
+
+.btn-icon.edit:hover {
+    background: #e0f2fe;
+    color: #0284c7;
+    border-color: #bae6fd;
 }
 
 .btn-icon.delete:hover {
@@ -275,7 +349,136 @@
 .badge-status.cancelled { background: #fee2e2; color: #b91c1c; }
 
 /* ====================================================================
-   5. ADMIN MODALS
+   5. RBAC VAI TRÒ & PHÂN QUYỀN BADGES
+   ==================================================================== */
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.role-badge.gradient-red {
+    background: var(--grad-stat-red);
+}
+
+.role-badge.gradient-blue {
+    background: var(--grad-stat-blue);
+}
+
+.role-badge.gradient-gold {
+    background: var(--grad-stat-amber);
+}
+
+.role-badge.gradient-green {
+    background: var(--grad-stat-green);
+}
+
+.role-badge.gradient-purple {
+    background: var(--grad-stat-purple);
+}
+
+/* Sub-tabs điều hướng trong RBAC */
+.sub-tabs-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 2px;
+}
+
+.sub-tab-btn {
+    padding: 10px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #64748b;
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    transition: var(--transition);
+    position: relative;
+}
+
+.sub-tab-btn:hover {
+    color: var(--color-primary);
+}
+
+.sub-tab-btn.active {
+    color: var(--color-primary);
+    background: #fff;
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.sub-tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--grad-primary);
+}
+
+/* Ma trận phân quyền Matrix */
+.permissions-matrix-table td {
+    padding: 12px 16px;
+}
+
+.perm-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 600;
+    margin: 2px;
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+.perm-pill.active {
+    background: #ecfdf5;
+    color: #065f46;
+    border-color: #a7f3d0;
+}
+
+/* ====================================================================
+   6. GOOGLE MAPS PREVIEW TRONG ADMIN
+   ==================================================================== */
+.map-preview-thumb {
+    width: 90px;
+    height: 60px;
+    border-radius: var(--radius-sm);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    background: #f1f5f9;
+}
+
+.map-live-preview-box {
+    width: 100%;
+    height: 240px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 2px solid #e2e8f0;
+    margin-top: 10px;
+    background: #e2e8f0;
+}
+
+.map-live-preview-box iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ====================================================================
+   7. ADMIN MODALS
    ==================================================================== */
 .admin-modal-backdrop {
     position: fixed;
@@ -283,8 +486,8 @@
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(4px);
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(5px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -303,11 +506,22 @@
     background: #fff;
     border-radius: var(--radius-xl);
     width: 90%;
-    max-width: 680px;
+    max-width: 720px;
     max-height: 90vh;
     overflow-y: auto;
-    padding: 28px;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    position: relative;
+}
+
+.admin-modal-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--grad-border-brand);
 }
 
 .admin-modal-header {
@@ -315,8 +529,13 @@
     align-items: center;
     justify-content: space-between;
     padding-bottom: 16px;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
     border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-modal-header h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
 }
 
 .admin-modal-footer {
@@ -327,6 +546,124 @@
     padding-top: 20px;
     margin-top: 24px;
     border-top: 1px solid #e2e8f0;
+}
+
+/* User Switcher / Auth Styles */
+.user-switch-card {
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.user-switch-card:hover {
+    background: var(--grad-primary-soft);
+    border-color: var(--color-primary-border);
+    transform: translateX(4px);
+}
+
+.user-switch-card.active-user {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+}
+
+/* Password Eye Toggle & Auth Modal */
+.password-field-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password-field-wrapper .form-control {
+    width: 100%;
+    padding-right: 44px;
+}
+
+.btn-toggle-password {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #64748b;
+    padding: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+    z-index: 2;
+}
+
+.btn-toggle-password:hover {
+    color: #ee1d23;
+    background-color: #fee2e2;
+}
+
+.btn-toggle-password svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+}
+
+.auth-link {
+    font-size: 13px;
+    color: #ee1d23;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.auth-link:hover {
+    color: #b91c1c;
+    text-decoration: underline;
+}
+
+.auth-modal-box {
+    animation: authModalSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes authModalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-16px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.btn-logout {
+    font-weight: 600;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-logout:hover {
+    background-color: #fef2f2;
+    border-color: #f87171;
+    color: #dc2626;
+}
+
+@media (max-width: 1200px) {
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 @media (max-width: 992px) {
@@ -344,5 +681,13 @@
     }
     .stats-grid {
         grid-template-columns: 1fr;
+    }
+    .admin-topbar {
+        padding: 0 16px;
+        flex-direction: column;
+        height: auto;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        gap: 10px;
     }
 }

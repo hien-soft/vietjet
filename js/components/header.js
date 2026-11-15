@@ -1,11 +1,25 @@
 /**
- * header.js - Render thanh điều hướng chung và cập nhật Badge số lượng giỏ hàng
+ * header.js - Render thanh điều hướng chung và nút Đăng Nhập / Badge Giỏ Hàng & Widget Thời Tiết
  */
 import { cartService } from '../services/cartService.js';
+import { openWeatherModal } from './weatherWidget.js';
 
 export async function renderHeader(activePage = 'home') {
     const headerEl = document.getElementById('site-header');
     if (!headerEl) return;
+
+    // Kiểm tra trạng thái đăng nhập admin từ sessionStorage hoặc localStorage
+    let loggedInUser = null;
+    try {
+        const stored = sessionStorage.getItem('vietjet_admin_current_user_v1') ||
+                       localStorage.getItem('vietjet_admin_current_user_v1') ||
+                       localStorage.getItem('vietjet_current_admin_user');
+        if (stored) {
+            loggedInUser = JSON.parse(stored);
+        }
+    } catch (e) {
+        loggedInUser = null;
+    }
 
     headerEl.className = 'site-header';
     headerEl.innerHTML = `
@@ -18,10 +32,15 @@ export async function renderHeader(activePage = 'home') {
                 <a href="index.html" class="${activePage === 'home' ? 'active' : ''}">Trang Chủ</a>
                 <a href="flights.html" class="${activePage === 'flights' ? 'active' : ''}">Chuyến Bay</a>
                 <a href="tours.html" class="${activePage === 'tours' ? 'active' : ''}">Tour Du Lịch</a>
-                <a href="admin.html" class="${activePage === 'admin' ? 'active' : ''}">Quản Trị</a>
             </nav>
 
             <div class="header-actions">
+                <!-- Nút Tra Cứu Thời Tiết Open-Meteo -->
+                <button type="button" id="btn-header-weather" class="btn-weather-header" title="Xem dự báo thời tiết các điểm đến">
+                    <span>🌤️</span>
+                    <span class="weather-text">Thời tiết</span>
+                </button>
+
                 <div class="hotline-badge">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
@@ -37,9 +56,29 @@ export async function renderHeader(activePage = 'home') {
                     </svg>
                     <span id="header-cart-badge" class="cart-badge d-none">0</span>
                 </a>
+
+                <!-- Nút Đăng Nhập Hệ Thống -->
+                <a href="${loggedInUser ? 'admin.html' : 'admin.html?action=login'}" class="btn btn-login-header ${loggedInUser ? 'logged-in' : ''}" title="${loggedInUser ? `Đang đăng nhập: ${loggedInUser.full_name || loggedInUser.email}` : 'Đăng nhập hệ thống'}">
+                    ${loggedInUser ? `
+                        <span class="login-dot-online"></span>
+                        <span class="login-text">${loggedInUser.full_name ? loggedInUser.full_name.split(' ')[0] : 'Admin'}</span>
+                    ` : `
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                            <polyline points="10 17 15 12 10 7"></polyline>
+                            <line x1="15" y1="12" x2="3" y2="12"></line>
+                        </svg>
+                        <span class="login-text">Đăng Nhập</span>
+                    `}
+                </a>
             </div>
         </div>
     `;
+
+    // Bắt sự kiện mở widget thời tiết
+    document.getElementById('btn-header-weather')?.addEventListener('click', () => {
+        openWeatherModal('Hà Nội');
+    });
 
     // Cập nhật số lượng trên Badge
     await updateCartBadge();

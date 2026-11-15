@@ -111,7 +111,7 @@ async function fetchAndRenderTours() {
             <div class="tour-card-horizontal">
                 <!-- Thumbnail 600x400 -->
                 <div class="tour-h-thumb-box">
-                    <img src="${tour.thumbnail_url}" alt="${tour.title}" loading="lazy" />
+                    <img src="${tour.thumbnail_url}" alt="${tour.title}" loading="lazy" onerror="this.onerror=null; this.src='images/tours/tour-danang.jpg';" />
                     <span class="badge badge-dark" style="position:absolute; top:12px; left:12px;">
                         ${tour.duration_days}N${tour.duration_nights}Đ
                     </span>

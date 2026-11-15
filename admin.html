@@ -25,31 +25,43 @@
                 </div>
             </div>
 
-            <nav class="admin-nav">
-                <div class="admin-nav-item active" data-tab="dashboard">
+            <nav class="admin-nav" id="admin-sidebar-nav">
+                <div class="admin-nav-item active" data-tab="dashboard" data-perm="dashboard_view">
                     <span>📊</span>
                     <span>Tổng Quan</span>
                 </div>
-                <div class="admin-nav-item" data-tab="flights">
+                <div class="admin-nav-item" data-tab="flights" data-perm="flights_view">
                     <span>✈️</span>
                     <span>Quản Lý Chuyến Bay</span>
                 </div>
-                <div class="admin-nav-item" data-tab="tours">
+                <div class="admin-nav-item" data-tab="tours" data-perm="tours_view">
                     <span>🏖️</span>
                     <span>Quản Lý Tour Du Lịch</span>
                 </div>
-                <div class="admin-nav-item" data-tab="orders">
+                <div class="admin-nav-item" data-tab="orders" data-perm="orders_view">
                     <span>📋</span>
                     <span>Quản Lý Đơn Đặt Chỗ</span>
                 </div>
-                <div class="admin-nav-item" data-tab="backup">
+                <div class="admin-nav-item" data-tab="maps" data-perm="maps_view">
+                    <span>🗺️</span>
+                    <span>Quản Lý Google Map</span>
+                </div>
+                <div class="admin-nav-item" data-tab="rbac" data-perm="rbac_manage">
+                    <span>👥</span>
+                    <span>Vai Trò & Phân Quyền</span>
+                </div>
+                <div class="admin-nav-item" data-tab="backup" data-perm="backup_manage">
                     <span>💾</span>
                     <span>Sao Lưu & CSDL</span>
                 </div>
             </nav>
 
             <div class="admin-nav-footer">
-                <a href="index.html" class="admin-nav-item" style="color: #ef4444;">
+                <button type="button" id="btn-sidebar-logout" class="admin-nav-item" style="color: #ef4444; background: none; border: none; width: 100%; text-align: left; cursor: pointer; display: none;">
+                    <span>🚪</span>
+                    <span>Đăng Xuất</span>
+                </button>
+                <a href="index.html" class="admin-nav-item" style="color: #64748b;">
                     <span>🏠</span>
                     <span>Về Trang Chủ Web</span>
                 </a>
@@ -62,7 +74,7 @@
             <!-- TOPBAR -->
             <header class="admin-topbar">
                 <div class="topbar-left">
-                    <h2 id="admin-page-title" style="font-size: 1.3rem; margin: 0;">Bảng Điều Khiển Tổng Quan</h2>
+                    <h2 id="admin-page-title" style="font-size: 1.3rem; margin: 0; font-weight: 700;">Bảng Điều Khiển Tổng Quan</h2>
                     <div class="db-status-badge">
                         <span>●</span>
                         <span>SQLite WebAssembly Active</span>
@@ -73,9 +85,25 @@
                     <button type="button" id="btn-quick-export" class="btn btn-outline btn-sm" title="Tải file SQLite vietjet.db">
                         💾 Tải File .db
                     </button>
-                    <div style="font-size: 13px; color: #64748b; font-weight: 600;">
-                        Quản trị viên: <strong>nvhai061993@gmail.com</strong>
+
+                    <!-- User profile & Quick Switcher -->
+                    <div id="btn-user-switcher" class="user-profile-badge" title="Tài khoản quản trị hiện tại">
+                        <div id="current-user-avatar" class="user-avatar-circle">👨‍💼</div>
+                        <div>
+                            <div id="current-user-name" style="font-size: 13px; font-weight: 700; line-height: 1.2;">Chưa đăng nhập</div>
+                            <span id="current-user-role-badge" class="role-badge gradient-red" style="font-size: 10px; padding: 1px 8px;">Khách</span>
+                        </div>
                     </div>
+
+                    <!-- Nút Đăng Xuất Topbar -->
+                    <button type="button" id="btn-topbar-logout" class="btn btn-outline btn-sm btn-logout" title="Đăng xuất khỏi hệ thống" style="color: #ef4444; border-color: #fecaca; display: none;">
+                        🚪 Đăng Xuất
+                    </button>
+
+                    <!-- Nút Đăng Nhập Topbar (khi chưa đăng nhập) -->
+                    <button type="button" id="btn-topbar-login" class="btn btn-primary btn-sm" style="display: none;">
+                        🔒 Đăng Nhập
+                    </button>
                 </div>
             </header>
 
@@ -84,7 +112,7 @@
                 
                 <!-- 1. VIEW: DASHBOARD -->
                 <div id="view-dashboard" class="admin-view">
-                    <!-- Thẻ thống kê 4 ô -->
+                    <!-- Thẻ thống kê 5 ô -->
                     <div class="stats-grid">
                         <div class="stat-card">
                             <div class="stat-icon red">✈️</div>
@@ -107,6 +135,14 @@
                             <div class="stat-info">
                                 <span class="stat-label">Đơn Đặt Chỗ</span>
                                 <div id="stat-orders" class="stat-number">0</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon purple">🗺️</div>
+                            <div class="stat-info">
+                                <span class="stat-label">Điểm Google Map</span>
+                                <div id="stat-maps" class="stat-number">0</div>
                             </div>
                         </div>
 
@@ -169,7 +205,7 @@
                                         <th>Loại Máy Bay</th>
                                         <th>Giá Vé (Eco / SkyBoss)</th>
                                         <th>Bay Thẳng</th>
-                                        <th style="width: 80px;">Thao Tác</th>
+                                        <th style="width: 90px;">Thao Tác</th>
                                     </tr>
                                 </thead>
                                 <tbody id="flights-table-tbody">
@@ -203,8 +239,9 @@
                                         <th>Thời Lượng</th>
                                         <th>Giá Tour</th>
                                         <th>Khởi Hành</th>
+                                        <th>Bản Đồ Map</th>
                                         <th>Nổi Bật</th>
-                                        <th style="width: 80px;">Thao Tác</th>
+                                        <th style="width: 90px;">Thao Tác</th>
                                     </tr>
                                 </thead>
                                 <tbody id="tours-table-tbody">
@@ -233,9 +270,9 @@
                                         <th>Khách Hàng (Email / SĐT)</th>
                                         <th>Số CCCD/Passport</th>
                                         <th>Tổng Thanh Toán</th>
-                                        <th style="width: 150px;">Trạng Thái Đơn</th>
+                                        <th style="width: 160px;">Trạng Thái Đơn</th>
                                         <th>Ngày Đặt</th>
-                                        <th style="width: 80px;">Thao Tác</th>
+                                        <th style="width: 90px;">Thao Tác</th>
                                     </tr>
                                 </thead>
                                 <tbody id="orders-table-tbody">
@@ -246,7 +283,133 @@
                     </div>
                 </div>
 
-                <!-- 5. VIEW: SAO LƯU & CSDL -->
+                <!-- 5. VIEW: QUẢN LÝ GOOGLE MAP (NEW) -->
+                <div id="view-maps" class="admin-view d-none">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <div class="flex items-center gap-3">
+                                <h3>Hệ Thống Bản Đồ Google Map (Phòng Vé & Điểm Đến)</h3>
+                                <span id="maps-count-badge" class="badge badge-primary">0 địa điểm</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="btn-add-map" class="btn btn-primary btn-sm">
+                                    ➕ Thêm Điểm Bản Đồ Mới
+                                </button>
+                            </div>
+                        </div>
+
+                        <div style="padding: 16px 24px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                            <span style="font-size: 13px; font-weight: 700; color: #475569;">Lọc phân loại:</span>
+                            <button type="button" class="btn btn-secondary btn-sm map-filter-btn active" data-cat="all">Tất Cả</button>
+                            <button type="button" class="btn btn-secondary btn-sm map-filter-btn" data-cat="office">🏢 Trụ Sở & Phòng Vé</button>
+                            <button type="button" class="btn btn-secondary btn-sm map-filter-btn" data-cat="airport">🛫 Sân Bay</button>
+                            <button type="button" class="btn btn-secondary btn-sm map-filter-btn" data-cat="destination">🏖️ Điểm Đến Du Lịch</button>
+                        </div>
+
+                        <div style="overflow-x: auto;">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 70px;">STT</th>
+                                        <th>Tên Điểm Bản Đồ</th>
+                                        <th>Phân Loại</th>
+                                        <th>Địa Chỉ Chi Tiết</th>
+                                        <th>Số Điện Thoại</th>
+                                        <th>Bản Đồ Xem Trước</th>
+                                        <th>Trạng Thái</th>
+                                        <th style="width: 100px;">Thao Tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="maps-table-tbody">
+                                    <!-- Render danh sách Google Maps -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. VIEW: VAI TRÒ & PHÂN QUYỀN RBAC (NEW) -->
+                <div id="view-rbac" class="admin-view d-none">
+                    
+                    <!-- Sub-tabs bar -->
+                    <div class="sub-tabs-bar">
+                        <button type="button" class="sub-tab-btn active" data-subtab="users">
+                            👤 Danh Sách Tài Khoản Quản Trị
+                        </button>
+                        <button type="button" class="sub-tab-btn" data-subtab="roles">
+                            🛡️ Ma Trận Vai Trò & Quyền Hạn
+                        </button>
+                    </div>
+
+                    <!-- Sub-view: Users -->
+                    <div id="rbac-subview-users">
+                        <div class="admin-card">
+                            <div class="admin-card-header">
+                                <div class="flex items-center gap-3">
+                                    <h3>Tài Khoản Quản Trị Viên (Admin Users)</h3>
+                                    <span id="users-count-badge" class="badge badge-primary">0 tài khoản</span>
+                                </div>
+                                <button type="button" id="btn-add-user" class="btn btn-primary btn-sm">
+                                    ➕ Thêm Tài Khoản Mới
+                                </button>
+                            </div>
+
+                            <div style="overflow-x: auto;">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Người Dùng</th>
+                                            <th>Email Đăng Nhập</th>
+                                            <th>Vai Trò Phân Quyền</th>
+                                            <th>Trạng Thái</th>
+                                            <th>Ngày Tạo</th>
+                                            <th style="width: 110px;">Thao Tác</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="users-table-tbody">
+                                        <!-- Render users -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub-view: Roles & Permissions Matrix -->
+                    <div id="rbac-subview-roles" class="d-none">
+                        <div class="admin-card">
+                            <div class="admin-card-header">
+                                <div class="flex items-center gap-3">
+                                    <h3>Cấu Hình Vai Trò & Ma Trận Phân Quyền</h3>
+                                    <span id="roles-count-badge" class="badge badge-primary">0 vai trò</span>
+                                </div>
+                                <button type="button" id="btn-add-role" class="btn btn-primary btn-sm">
+                                    ➕ Thêm Vai Trò Mới
+                                </button>
+                            </div>
+
+                            <div style="overflow-x: auto;">
+                                <table class="admin-table permissions-matrix-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Vai Trò (Role)</th>
+                                            <th>Mã Code</th>
+                                            <th>Mô Tả Nhiệm Vụ</th>
+                                            <th>Quyền Hạn Được Phép</th>
+                                            <th>Số User</th>
+                                            <th style="width: 90px;">Thao Tác</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="roles-table-tbody">
+                                        <!-- Render roles matrix -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- 7. VIEW: SAO LƯU & CSDL -->
                 <div id="view-backup" class="admin-view d-none">
                     <div class="grid grid-cols-3 gap-6">
                         
@@ -255,7 +418,7 @@
                             <div style="font-size: 40px; margin-bottom: 12px;">💾</div>
                             <h3 style="margin-bottom: 8px;">Xuất File SQLite (.db)</h3>
                             <p style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
-                                Tải toàn bộ cơ sở dữ liệu hiện tại (bao gồm các thay đổi, chuyến bay mới, đơn hàng) về máy tính.
+                                Tải toàn bộ cơ sở dữ liệu hiện tại (bao gồm các thay đổi, bản đồ Google Map, phân quyền, chuyến bay, tour) về máy tính.
                             </p>
                             <button type="button" id="btn-export-db" class="btn btn-primary w-full">
                                 Tải File vietjet.db
@@ -280,7 +443,7 @@
                             <div style="font-size: 40px; margin-bottom: 12px;">⚠️</div>
                             <h3 style="margin-bottom: 8px; color: #dc2626;">Khôi Phục Gốc</h3>
                             <p style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
-                                Xóa toàn bộ dữ liệu tạm trong trình duyệt và tải lại dữ liệu mẫu gốc từ file `sqlite/vietjet.db`.
+                                Xóa toàn bộ dữ liệu tạm trong trình duyệt và tải lại dữ liệu mẫu gốc chuẩn Vietjet.
                             </p>
                             <button type="button" id="btn-reset-db" class="btn btn-secondary w-full" style="color: #dc2626; border-color: #fca5a5;">
                                 Đặt Lại CSDL Ban Đầu
@@ -398,7 +561,7 @@
     </div>
 
     <!-- ============================================================== -->
-    <!-- MODAL 2: THÊM / SỬA TOUR DU LỊCH -->
+    <!-- MODAL 2: THÊM / SỬA TOUR DU LỊCH (KÈM GOOGLE MAP URL) -->
     <!-- ============================================================== -->
     <div id="tour-modal" class="admin-modal-backdrop">
         <div class="admin-modal-box">
@@ -429,7 +592,19 @@
 
                 <div class="form-group">
                     <label class="form-label">Link ảnh đại diện Thumbnail (Tỉ lệ 600x400) <span class="text-primary">*</span></label>
-                    <input type="url" id="tour-thumb" class="form-control" placeholder="https://images.unsplash.com/photo-..." required>
+                    <input type="text" id="tour-thumb" class="form-control" placeholder="images/tours/... hoặc https://images.unsplash.com/..." required>
+                </div>
+
+                <!-- GOOGLE MAP EMBED URL CHO TOUR -->
+                <div class="form-group">
+                    <label class="form-label">Bản đồ Google Maps Embed URL cho Tour</label>
+                    <input type="text" id="tour-map-url" class="form-control" placeholder="Dán link Embed hoặc mã iframe Google Maps điểm đến">
+                    <span style="font-size: 12px; color: #64748b; margin-top: 4px; display: block;">
+                        💡 Gợi ý: Có thể dán thẻ <code>&lt;iframe src="..."&gt;</code> từ Google Maps hoặc link chia sẻ. Hệ thống sẽ tự động lọc URL chuẩn.
+                    </span>
+                    <div id="tour-map-preview-box" class="map-live-preview-box d-none">
+                        <iframe id="tour-map-preview-frame" src="" loading="lazy"></iframe>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-3 gap-4">
@@ -506,6 +681,451 @@
             <div class="admin-modal-footer">
                 <button type="button" class="btn btn-secondary btn-close-modal">Đóng</button>
             </div>
+        </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- MODAL 4: THÊM / SỬA GOOGLE MAP LOCATION (NEW) -->
+    <!-- ============================================================== -->
+    <div id="map-modal" class="admin-modal-backdrop">
+        <div class="admin-modal-box">
+            <div class="admin-modal-header">
+                <h3 id="map-modal-title">Thêm Điểm Bản Đồ Google Map</h3>
+                <button type="button" class="btn-icon btn-close-modal">✖</button>
+            </div>
+
+            <form id="map-form">
+                <input type="hidden" id="map-id">
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">Tên địa điểm / Phòng vé <span class="text-primary">*</span></label>
+                        <input type="text" id="map-title" class="form-control" placeholder="Ví dụ: Phòng Vé Vietjet Hà Nội" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Phân loại <span class="text-primary">*</span></label>
+                        <select id="map-category" class="form-select" required>
+                            <option value="office">🏢 Trụ Sở & Phòng Vé</option>
+                            <option value="airport">🛫 Sân Bay</option>
+                            <option value="destination">🏖️ Điểm Đến Du Lịch</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Địa chỉ chi tiết <span class="text-primary">*</span></label>
+                    <input type="text" id="map-address" class="form-control" placeholder="Số nhà, đường, phường, quận, thành phố" required>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">Số điện thoại liên hệ</label>
+                        <input type="text" id="map-phone" class="form-control" placeholder="1900 1886">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Thứ tự hiển thị</label>
+                        <input type="number" id="map-order" class="form-control" value="1">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Google Maps Embed URL hoặc mã iframe <span class="text-primary">*</span></label>
+                    <textarea id="map-embed-url" class="form-control" style="min-height: 70px;" placeholder="Dán link Embed hoặc toàn bộ thẻ <iframe> từ Google Maps vào đây..." required></textarea>
+                    <div style="font-size: 12px; color: #64748b; margin-top: 4px;">
+                        💡 Hệ thống tự động nhận diện URL nhúng và kích hoạt xem trước bản đồ trực tiếp bên dưới.
+                    </div>
+                </div>
+
+                <!-- Live preview frame -->
+                <div class="form-group">
+                    <label class="form-label">Xem trước bản đồ trực tiếp:</label>
+                    <div class="map-live-preview-box">
+                        <iframe id="map-modal-preview-frame" src="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-check">
+                        <input type="checkbox" id="map-active" checked>
+                        <span>Kích hoạt hiển thị điểm bản đồ này</span>
+                    </label>
+                </div>
+
+                <div class="admin-modal-footer">
+                    <button type="button" class="btn btn-secondary btn-close-modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu Điểm Bản Đồ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- MODAL 5: THÊM / SỬA TÀI KHOẢN QUẢN TRỊ (RBAC USER) (NEW) -->
+    <!-- ============================================================== -->
+    <div id="user-modal" class="admin-modal-backdrop">
+        <div class="admin-modal-box" style="max-width: 580px;">
+            <div class="admin-modal-header">
+                <h3 id="user-modal-title">Thêm Tài Khoản Quản Trị Viên Mới</h3>
+                <button type="button" class="btn-icon btn-close-modal">✖</button>
+            </div>
+
+            <form id="user-form">
+                <input type="hidden" id="user-id">
+
+                <div class="form-group">
+                    <label class="form-label">Họ và tên quản trị viên <span class="text-primary">*</span></label>
+                    <input type="text" id="user-fullname" class="form-control" placeholder="Nguyễn Văn A" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email đăng nhập <span class="text-primary">*</span></label>
+                    <input type="email" id="user-email" class="form-control" placeholder="admin@vietjet.com" required>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">Mật khẩu <span id="user-pwd-required" class="text-primary">*</span></label>
+                        <div class="password-field-wrapper">
+                            <input type="password" id="user-password" class="form-control" placeholder="Tối thiểu 6 ký tự">
+                            <button type="button" class="btn-toggle-password" data-target="user-password" title="Hiện mật khẩu">
+                                <span class="eye-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                        <span style="font-size: 11px; color: #64748b;">(Để trống nếu không muốn đổi khi sửa)</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Biểu tượng Avatar</label>
+                        <select id="user-avatar" class="form-select">
+                            <option value="👨‍💼">👨‍💼 Quản Trị Viên Nam</option>
+                            <option value="👩‍💼">👩‍💼 Quản Trị Viên Nữ</option>
+                            <option value="✈️">✈️ Chuyến Bay</option>
+                            <option value="🏖️">🏖️ Tour Du Lịch</option>
+                            <option value="📋">📋 Đơn Hàng</option>
+                            <option value="🎧">🎧 Chăm Sóc Khách Hàng</option>
+                            <option value="🛡️">🛡️ An Toàn & Bảo Mật</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">Vai trò phân quyền <span class="text-primary">*</span></label>
+                        <select id="user-role-select" class="form-select" required>
+                            <!-- Nạp từ admin_roles -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Trạng thái tài khoản</label>
+                        <select id="user-status-select" class="form-select">
+                            <option value="ACTIVE">Hoạt Động (ACTIVE)</option>
+                            <option value="LOCKED">Khóa Tạm Thời (LOCKED)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="admin-modal-footer">
+                    <button type="button" class="btn btn-secondary btn-close-modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu Tài Khoản</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- MODAL 6: THÊM / SỬA VAI TRÒ & PHÂN QUYỀN (RBAC ROLE) (NEW) -->
+    <!-- ============================================================== -->
+    <div id="role-modal" class="admin-modal-backdrop">
+        <div class="admin-modal-box" style="max-width: 680px;">
+            <div class="admin-modal-header">
+                <h3 id="role-modal-title">Cấu Hình Vai Trò & Phân Quyền</h3>
+                <button type="button" class="btn-icon btn-close-modal">✖</button>
+            </div>
+
+            <form id="role-form">
+                <input type="hidden" id="role-id">
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">Tên vai trò <span class="text-primary">*</span></label>
+                        <input type="text" id="role-name" class="form-control" placeholder="Ví dụ: Quản Lý Khách Hàng" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Mã Code vai trò <span class="text-primary">*</span></label>
+                        <input type="text" id="role-code" class="form-control" placeholder="customer_support" required>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="form-label">Mô tả vai trò</label>
+                        <input type="text" id="role-desc" class="form-control" placeholder="Mô tả phạm vi quyền hạn">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Màu sắc Badge Gradient</label>
+                        <select id="role-badge-color" class="form-select">
+                            <option value="gradient-red">Gradient Đỏ (Super Admin)</option>
+                            <option value="gradient-blue">Gradient Xanh Dương (Chuyến Bay)</option>
+                            <option value="gradient-gold">Gradient Vàng Kim (Tour Du Lịch)</option>
+                            <option value="gradient-green">Gradient Xanh Lá (Đơn Hàng)</option>
+                            <option value="gradient-purple">Gradient Tím (Hỗ Trợ)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Danh mục quyền hạn được phép thực hiện (Permissions):</label>
+                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: var(--radius-md); padding: 18px; max-height: 280px; overflow-y: auto;">
+                        
+                        <div style="margin-bottom: 12px; font-weight: 700; color: #1e293b;">1. Bảng Điều Khiển (Dashboard):</div>
+                        <label class="form-check" style="margin-bottom: 14px;">
+                            <input type="checkbox" name="role_perm" value="dashboard_view">
+                            <span>Xem thống kê doanh thu, số lượng chuyến bay, tour và đơn hàng</span>
+                        </label>
+
+                        <div style="margin-bottom: 12px; font-weight: 700; color: #1e293b;">2. Quản Lý Chuyến Bay:</div>
+                        <div class="grid grid-cols-2 gap-2" style="margin-bottom: 14px;">
+                            <label class="form-check">
+                                <input type="checkbox" name="role_perm" value="flights_view">
+                                <span>Xem danh sách chuyến bay</span>
+                            </label>
+                            <label class="form-check">
+                                <input type="checkbox" name="role_perm" value="flights_manage">
+                                <span>Thêm mới, Chỉnh sửa & Xóa chuyến bay</span>
+                            </label>
+                        </div>
+
+                        <div style="margin-bottom: 12px; font-weight: 700; color: #1e293b;">3. Quản Lý Tour Du Lịch:</div>
+                        <div class="grid grid-cols-2 gap-2" style="margin-bottom: 14px;">
+                            <label class="form-check">
+                                <input type="checkbox" name="role_perm" value="tours_view">
+                                <span>Xem danh sách tour du lịch</span>
+                            </label>
+                            <label class="form-check">
+                                <input type="checkbox" name="role_perm" value="tours_manage">
+                                <span>Thêm mới, Chỉnh sửa & Xóa tour</span>
+                            </label>
+                        </div>
+
+                        <div style="margin-bottom: 12px; font-weight: 700; color: #1e293b;">4. Quản Lý Đơn Đặt Chỗ:</div>
+                        <div class="grid grid-cols-2 gap-2" style="margin-bottom: 14px;">
+                            <label class="form-check">
+                                <input type="checkbox" name="role_perm" value="orders_view">
+                                <span>Xem danh sách đơn đặt chỗ</span>
+                            </label>
+                            <label class="form-check">
+                                <input type="checkbox" name="role_perm" value="orders_manage">
+                                <span>Cập nhật trạng thái & Xóa đơn</span>
+                            </label>
+                        </div>
+
+                        <div style="margin-bottom: 12px; font-weight: 700; color: #1e293b;">5. Quản Lý Google Map:</div>
+                        <div class="grid grid-cols-2 gap-2" style="margin-bottom: 14px;">
+                            <label class="form-check">
+                                <input type="checkbox" name="role_perm" value="maps_view">
+                                <span>Xem danh sách bản đồ Google Maps</span>
+                            </label>
+                            <label class="form-check">
+                                <input type="checkbox" name="role_perm" value="maps_manage">
+                                <span>Thêm, Chỉnh sửa & Xóa điểm bản đồ</span>
+                            </label>
+                        </div>
+
+                        <div style="margin-bottom: 12px; font-weight: 700; color: #1e293b;">6. Quản Trị Hệ Thống & CSDL:</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="form-check">
+                                <input type="checkbox" name="role_perm" value="rbac_manage">
+                                <span>Quản lý Tài khoản & Phân quyền RBAC</span>
+                            </label>
+                            <label class="form-check">
+                                <input type="checkbox" name="role_perm" value="backup_manage">
+                                <span>Xuất / Nhập file CSDL vietjet.db</span>
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="admin-modal-footer">
+                    <button type="button" class="btn btn-secondary btn-close-modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu Vai Trò</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- MODAL 7: ĐĂNG NHẬP & LẤY LẠI MẬT KHẨU QUẢN TRỊ -->
+    <!-- ============================================================== -->
+    <div id="user-switcher-modal" class="admin-modal-backdrop">
+        <div class="admin-modal-box auth-modal-box" style="max-width: 480px; padding: 32px 28px;">
+            
+            <!-- VIEW 1: ĐĂNG NHẬP HỆ THỐNG -->
+            <div id="auth-login-view">
+                <div class="admin-modal-header" style="border-bottom: none; margin-bottom: 6px; padding-bottom: 0;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 28px;">✈️</span>
+                        <div>
+                            <h3 style="font-size: 1.25rem; font-weight: 800; color: #1e293b; margin: 0;">Đăng Nhập Quản Trị</h3>
+                            <span style="font-size: 12px; color: #64748b;">Vietjet Travel Portal Management</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-icon btn-close-modal" id="btn-close-login-modal" title="Đóng">✖</button>
+                </div>
+
+                <p style="font-size: 13px; color: #64748b; margin-bottom: 20px; line-height: 1.5;">
+                    Vui lòng nhập tài khoản email và mật khẩu của bạn để truy cập hệ thống quản lý:
+                </p>
+
+                <form id="login-form">
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label class="form-label" style="font-weight: 600; font-size: 13px;">Tài khoản / Email quản trị <span class="text-primary">*</span></label>
+                        <input type="email" id="login-email" class="form-control" placeholder="admin@vietjet.com hoặc email quản trị" required autocomplete="username">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 14px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <label class="form-label" style="font-weight: 600; font-size: 13px; margin-bottom: 0;">Mật khẩu <span class="text-primary">*</span></label>
+                            <a href="javascript:void(0)" id="link-forgot-password" class="auth-link">Quên mật khẩu?</a>
+                        </div>
+                        <div class="password-field-wrapper">
+                            <input type="password" id="login-password" class="form-control" placeholder="Nhập mật khẩu quản trị" required autocomplete="current-password">
+                            <button type="button" class="btn-toggle-password" data-target="login-password" title="Hiện mật khẩu">
+                                <span class="eye-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 22px;">
+                        <label class="form-check" style="margin-bottom: 0; font-size: 13px; cursor: pointer;">
+                            <input type="checkbox" id="login-remember">
+                            <span>Ghi nhớ đăng nhập trên thiết bị này</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" id="btn-login-submit" class="btn btn-primary btn-block" style="padding: 12px; font-size: 15px; font-weight: 700; border-radius: 8px;">
+                        🔒 Đăng Nhập Vào Hệ Thống
+                    </button>
+                </form>
+
+                <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid #f1f5f9; text-align: center;">
+                    <a href="index.html" style="font-size: 13px; color: #64748b; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                        <span>←</span> <span>Quay về trang chủ website</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- VIEW 2: LẤY LẠI MẬT KHẨU -->
+            <div id="auth-forgot-view" class="d-none">
+                <div class="admin-modal-header" style="border-bottom: none; margin-bottom: 6px; padding-bottom: 0;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 28px;">🔑</span>
+                        <div>
+                            <h3 style="font-size: 1.25rem; font-weight: 800; color: #1e293b; margin: 0;">Lấy Lại Mật Khẩu</h3>
+                            <span style="font-size: 12px; color: #64748b;">Khôi phục quyền truy cập tài khoản</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-icon btn-close-modal" id="btn-close-forgot-modal" title="Đóng">✖</button>
+                </div>
+
+                <p style="font-size: 13px; color: #64748b; margin-bottom: 18px; line-height: 1.5;">
+                    Nhập email tài khoản quản trị để xác thực và thiết lập mật khẩu mới:
+                </p>
+
+                <!-- BƯỚC 1: NHẬP EMAIL -->
+                <div id="forgot-step-1">
+                    <div class="form-group" style="margin-bottom: 18px;">
+                        <label class="form-label" style="font-weight: 600; font-size: 13px;">Email tài khoản đã đăng ký <span class="text-primary">*</span></label>
+                        <input type="email" id="forgot-email" class="form-control" placeholder="Ví dụ: nvhai061993@gmail.com" required>
+                        <span style="font-size: 12px; color: #94a3b8; margin-top: 4px; display: block;">
+                            Hệ thống sẽ kiểm tra tài khoản và cung cấp mã OTP xác minh.
+                        </span>
+                    </div>
+
+                    <button type="button" id="btn-send-otp" class="btn btn-primary btn-block" style="padding: 12px; font-size: 14px; font-weight: 700; border-radius: 8px;">
+                        📩 Gửi Mã Xác Minh OTP
+                    </button>
+                </div>
+
+                <!-- BƯỚC 2: NHẬP OTP & ĐẶT MẬT KHẨU MỚI -->
+                <div id="forgot-step-2" class="d-none">
+                    <!-- Thông báo mã OTP -->
+                    <div id="otp-alert-box" style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px;">
+                        <div style="font-size: 12px; color: #166534; margin-bottom: 4px;">
+                            Mã xác thực OTP đã gửi đến: <strong id="otp-target-email" style="color: #0f172a;"></strong>
+                        </div>
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <span style="font-size: 12px; color: #166534;">Mã OTP xác nhận:</span>
+                            <span id="otp-code-display" style="background: #fee2e2; color: #ee1d23; font-weight: 800; font-size: 15px; padding: 2px 8px; border-radius: 6px; letter-spacing: 2px;"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 14px;">
+                        <label class="form-label" style="font-weight: 600; font-size: 13px;">Mã xác minh OTP (6 chữ số) <span class="text-primary">*</span></label>
+                        <input type="text" id="forgot-otp" class="form-control" placeholder="Nhập mã OTP 6 chữ số" maxlength="6" style="letter-spacing: 3px; font-weight: 700; text-align: center; font-size: 16px;">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 14px;">
+                        <label class="form-label" style="font-weight: 600; font-size: 13px;">Mật khẩu mới (tối thiểu 6 ký tự) <span class="text-primary">*</span></label>
+                        <div class="password-field-wrapper">
+                            <input type="password" id="reset-new-password" class="form-control" placeholder="Nhập mật khẩu mới" autocomplete="new-password">
+                            <button type="button" class="btn-toggle-password" data-target="reset-new-password" title="Hiện mật khẩu">
+                                <span class="eye-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 18px;">
+                        <label class="form-label" style="font-weight: 600; font-size: 13px;">Xác nhận mật khẩu mới <span class="text-primary">*</span></label>
+                        <div class="password-field-wrapper">
+                            <input type="password" id="reset-confirm-password" class="form-control" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password">
+                            <button type="button" class="btn-toggle-password" data-target="reset-confirm-password" title="Hiện mật khẩu">
+                                <span class="eye-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="button" id="btn-confirm-reset" class="btn btn-primary btn-block" style="padding: 12px; font-size: 14px; font-weight: 700; border-radius: 8px;">
+                        🔑 Cập Nhật Mật Khẩu Mới
+                    </button>
+
+                    <button type="button" id="btn-back-step-1" class="btn btn-secondary btn-block" style="margin-top: 8px; font-size: 13px; padding: 8px;">
+                        Nhập lại email khác
+                    </button>
+                </div>
+
+                <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid #f1f5f9; text-align: center;">
+                    <a href="javascript:void(0)" id="link-back-to-login" class="auth-link" style="display: inline-flex; align-items: center; gap: 4px;">
+                        <span>←</span> <span>Quay lại trang Đăng Nhập</span>
+                    </a>
+                </div>
+            </div>
+
         </div>
     </div>
 
