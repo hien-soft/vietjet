@@ -1,8 +1,9 @@
 /**
- * header.js - Render thanh điều hướng chung và nút Đăng Nhập / Badge Giỏ Hàng & Widget Thời Tiết
+ * header.js - Render thanh điều hướng chung và nút Đăng Nhập / Badge Giỏ Hàng & Widget Thời Tiết & Chatbot AI
  */
 import { cartService } from '../services/cartService.js';
 import { openWeatherModal } from './weatherWidget.js';
+import { initChatbotWidget } from './chatbotWidget.js';
 
 export async function renderHeader(activePage = 'home') {
     const headerEl = document.getElementById('site-header');
@@ -79,6 +80,9 @@ export async function renderHeader(activePage = 'home') {
     document.getElementById('btn-header-weather')?.addEventListener('click', () => {
         openWeatherModal('Hà Nội');
     });
+
+    // Tự động khởi tạo Chatbot AI Vietjet nổi ở góc dưới bên phải
+    initChatbotWidget();
 
     // Cập nhật số lượng trên Badge
     await updateCartBadge();

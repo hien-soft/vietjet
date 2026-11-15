@@ -6,6 +6,7 @@ import { adminService } from '../services/adminService.js';
 import { flightService } from '../services/flightService.js';
 import { dbInstance } from '../db/database.js';
 import { showToast } from '../components/notification.js';
+import { initChatbotWidget } from '../components/chatbotWidget.js';
 
 let currentTab = 'dashboard';
 let currentMapFilter = 'all';
@@ -25,6 +26,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initMapTab();
     initRbacTab();
     initBackupTab();
+    initChatbotWidget();
 
     const currentUser = adminService.getCurrentUser();
     if (!currentUser) {

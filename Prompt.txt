@@ -78,7 +78,27 @@ Tôi đã đăng ký tài khoản OpenWeatherMap và có API Key, đã lưu vào
 Hãy viết logic gọi API OpenWeatherMap ở phía backend để lấy thời tiết 7 ngày tới theo tên thành phố, đọc API Key từ .env chứ không hardcode.
 Trả kết quả về frontend dưới dạng danh sách 7 ngày kèm nhiệt độ và biểu tượng thời tiết.
 
+Prompt 4:
 
+Hãy tạo tôi Chatbot AI
+
+OPENROUTER_API_KEY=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
+
+curl https://openrouter.ai/api/v1/chat/completions \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+    -d '{
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "messages": [
+      {
+        "role": "user",
+        "content": "How many r`s are in the word `strawberry?`"
+      }
+    ],
+    "reasoning": {
+      "enabled": true
+    }
+}'
 
 
 
