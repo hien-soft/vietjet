@@ -16,6 +16,7 @@ export const adminService = {
         const tourCount = dbInstance.queryOne('SELECT COUNT(*) as count FROM tours')?.count || 0;
         const orderCount = dbInstance.queryOne('SELECT COUNT(*) as count FROM orders')?.count || 0;
         const mapCount = dbInstance.queryOne('SELECT COUNT(*) as count FROM map_locations WHERE is_active = 1')?.count || 0;
+        const newsCount = dbInstance.queryOne('SELECT COUNT(*) as count FROM news')?.count || 0;
         const revenue = dbInstance.queryOne('SELECT SUM(total_amount) as total FROM orders')?.total || 0;
 
         return {
@@ -23,6 +24,7 @@ export const adminService = {
             tourCount,
             orderCount,
             mapCount,
+            newsCount,
             revenue
         };
     },
@@ -374,13 +376,21 @@ export const adminService = {
     // ==========================================
     async authenticateUser(email, password, remember = false) {
         await dbInstance.init();
+        const input = (email || '').trim().toLowerCase();
+        const inputWithCom = input.endsWith('@gmail') ? input + '.com' : input;
+        const inputWithoutCom = input.endsWith('@gmail.com') ? input.replace(/\.com$/, '') : input;
+
         const sql = `
             SELECT u.*, r.code AS role_code, r.name AS role_name, r.permissions
             FROM admin_users u
             JOIN admin_roles r ON u.role_id = r.id
-            WHERE LOWER(u.email) = LOWER(?) AND u.password = ?
+            WHERE (
+                LOWER(u.email) = ? 
+                OR LOWER(u.email) = ? 
+                OR LOWER(u.email) = ?
+            ) AND u.password = ?
         `;
-        const user = dbInstance.queryOne(sql, [email.trim(), password]);
+        const user = dbInstance.queryOne(sql, [input, inputWithCom, inputWithoutCom, password]);
         if (!user) return null;
         if (user.status !== 'ACTIVE') throw new Error('Tài khoản này hiện đang bị khóa!');
         this.setCurrentUser(user, remember);
@@ -390,7 +400,14 @@ export const adminService = {
     getCurrentUser() {
         try {
             const saved = sessionStorage.getItem(CURRENT_USER_KEY) || localStorage.getItem(CURRENT_USER_KEY);
-            if (saved) return JSON.parse(saved);
+            if (saved) {
+                const user = JSON.parse(saved);
+                if (user && user.id === 1) {
+                    user.email = 'hiensoft@gmail.com';
+                    user.full_name = 'Hien Soft (Super Admin)';
+                }
+                return user;
+            }
         } catch (e) {
             console.warn('Lỗi đọc user từ storage:', e);
         }
@@ -426,13 +443,19 @@ export const adminService = {
     async getUserByEmail(email) {
         await dbInstance.init();
         if (!email) return null;
+        const input = email.trim().toLowerCase();
+        const inputWithCom = input.endsWith('@gmail') ? input + '.com' : input;
+        const inputWithoutCom = input.endsWith('@gmail.com') ? input.replace(/\.com$/, '') : input;
+
         const sql = `
             SELECT u.*, r.code AS role_code, r.name AS role_name
             FROM admin_users u
             JOIN admin_roles r ON u.role_id = r.id
-            WHERE LOWER(u.email) = LOWER(?)
+            WHERE LOWER(u.email) = ? 
+               OR LOWER(u.email) = ? 
+               OR LOWER(u.email) = ?
         `;
-        return dbInstance.queryOne(sql, [email.trim()]);
+        return dbInstance.queryOne(sql, [input, inputWithCom, inputWithoutCom]);
     },
 
     async resetPassword(email, newPassword) {

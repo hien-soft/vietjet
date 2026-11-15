@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/pages/home.css">
+    <link rel="stylesheet" href="css/pages/news.css">
     <!-- SQLite WebAssembly CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
     <!-- EmailJS SDK CDN -->
@@ -103,6 +104,25 @@
 
                 <div class="text-center" style="margin-top: 40px;">
                     <a href="tours.html" class="btn btn-outline btn-lg">Xem Tất Cả Tour Du Lịch →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tin Tức & Cẩm Nang Du Lịch Nổi Bật -->
+        <section class="featured-news-home-section" style="padding: 60px 0; background: var(--color-bg-body, #f8f9fa);">
+            <div class="container">
+                <div class="section-header flex justify-between items-center" style="margin-bottom: 28px; flex-wrap: wrap; gap: 16px;">
+                    <div>
+                        <h2>Tin Tức & Cẩm Nang Du Lịch</h2>
+                        <p>Bí quyết săn vé máy bay giá rẻ, kinh nghiệm vi vu và tin tức sự kiện mới nhất từ Vietjet</p>
+                    </div>
+                    <div>
+                        <a href="news.html" class="btn btn-outline" style="font-size: 13.5px; font-weight: 700;">Xem Tất Cả Tin Tức →</a>
+                    </div>
+                </div>
+
+                <div id="home-featured-news-list" class="news-card-grid">
+                    <!-- Danh sách 3 bài viết từ SQLite sẽ render ở đây -->
                 </div>
             </div>
         </section>

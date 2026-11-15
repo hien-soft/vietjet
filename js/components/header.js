@@ -33,6 +33,7 @@ export async function renderHeader(activePage = 'home') {
                 <a href="index.html" class="${activePage === 'home' ? 'active' : ''}">Trang Chủ</a>
                 <a href="flights.html" class="${activePage === 'flights' ? 'active' : ''}">Chuyến Bay</a>
                 <a href="tours.html" class="${activePage === 'tours' ? 'active' : ''}">Tour Du Lịch</a>
+                <a href="news.html" class="${activePage === 'news' ? 'active' : ''}">Tin Tức</a>
             </nav>
 
             <div class="header-actions">

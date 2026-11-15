@@ -298,7 +298,7 @@ INSERT INTO admin_roles (id, code, name, description, badge_color, permissions) 
 
 -- 8. TÀI KHOẢN QUẢN TRỊ VIÊN MẪU
 INSERT INTO admin_users (id, email, full_name, password, role_id, avatar, status) VALUES
-(1, 'nvhai061993@gmail.com', 'Nguyễn Văn Hải (Super Admin)', '123456', 1, '👨‍💼', 'ACTIVE'),
+(1, 'hiensoft@gmail.com', 'Hien Soft (Super Admin)', 'Ht@933768', 1, '👨‍💼', 'ACTIVE'),
 (2, 'flight.admin@vietjet.com', 'Trần Thanh Thảo (Flight Manager)', '123456', 2, '✈️', 'ACTIVE'),
 (3, 'tour.admin@vietjet.com', 'Lê Hoàng Long (Tour Manager)', '123456', 3, '🏖️', 'ACTIVE'),
 (4, 'order.admin@vietjet.com', 'Phạm Quỳnh Nga (Order Manager)', '123456', 4, '📋', 'ACTIVE'),

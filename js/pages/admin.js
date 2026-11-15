@@ -4,6 +4,7 @@
  */
 import { adminService } from '../services/adminService.js';
 import { flightService } from '../services/flightService.js';
+import { newsService } from '../services/newsService.js';
 import { dbInstance } from '../db/database.js';
 import { showToast } from '../components/notification.js';
 import { initChatbotWidget } from '../components/chatbotWidget.js';
@@ -24,6 +25,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initNavigation();
     initModals();
     initMapTab();
+    initNewsTab();
     initRbacTab();
     initBackupTab();
     initChatbotWidget();
@@ -196,6 +198,10 @@ async function switchTab(tabName) {
             if (titleEl) titleEl.textContent = 'Quản Lý Bản Đồ Google Map';
             await loadMaps();
             break;
+        case 'news':
+            if (titleEl) titleEl.textContent = 'Quản Lý Nội Dung Tin Tức & Cẩm Nang (CMS)';
+            await loadNews();
+            break;
         case 'rbac':
             if (titleEl) titleEl.textContent = 'Quản Lý Vai Trò & Phân Quyền (RBAC)';
             await loadRbac();
@@ -216,12 +222,14 @@ async function loadDashboard() {
         const trEl = document.getElementById('stat-tours');
         const odEl = document.getElementById('stat-orders');
         const mpEl = document.getElementById('stat-maps');
+        const nwEl = document.getElementById('stat-news');
         const rvEl = document.getElementById('stat-revenue');
 
         if (flEl) flEl.textContent = stats.flightCount;
         if (trEl) trEl.textContent = stats.tourCount;
         if (odEl) odEl.textContent = stats.orderCount;
         if (mpEl) mpEl.textContent = stats.mapCount;
+        if (nwEl) nwEl.textContent = stats.newsCount || 0;
         if (rvEl) rvEl.textContent = `${stats.revenue.toLocaleString('vi-VN')} đ`;
 
         // Nạp các đơn hàng mới nhất
@@ -1444,9 +1452,6 @@ function initModals() {
             }
         });
     }
-            document.querySelectorAll('.admin-modal-backdrop').forEach(m => m.classList.remove('show'));
-        });
-    });
 
     // Form flight submit
     const flightForm = document.getElementById('flight-form');
@@ -1566,4 +1571,235 @@ function initBackupTab() {
             }
         });
     }
+}
+
+// ==========================================
+// 8. QUẢN LÝ TIN TỨC & BÀI VIẾT (CMS)
+// ==========================================
+function initNewsTab() {
+    const btnAddNews = document.getElementById('btn-add-news');
+    if (btnAddNews) {
+        btnAddNews.addEventListener('click', () => {
+            if (!adminService.hasPermission('news_manage')) {
+                showToast('Bạn không có quyền soạn bài viết mới!', 'warning');
+                return;
+            }
+            openNewsModal(null);
+        });
+    }
+
+    const searchInput = document.getElementById('news-search-input');
+    if (searchInput) {
+        searchInput.addEventListener('input', () => loadNews());
+    }
+
+    const catFilter = document.getElementById('news-filter-category');
+    if (catFilter) {
+        catFilter.addEventListener('change', () => loadNews());
+    }
+
+    const statusFilter = document.getElementById('news-filter-status');
+    if (statusFilter) {
+        statusFilter.addEventListener('change', () => loadNews());
+    }
+
+    const refreshBtn = document.getElementById('btn-refresh-news');
+    if (refreshBtn) {
+        refreshBtn.addEventListener('click', () => loadNews());
+    }
+
+    // Xem trước ảnh thumbnail real-time
+    const thumbInput = document.getElementById('news-thumbnail');
+    const thumbPreview = document.getElementById('news-thumb-preview');
+    if (thumbInput && thumbPreview) {
+        thumbInput.addEventListener('input', () => {
+            thumbPreview.src = thumbInput.value.trim() || 'images/tours/tour-phuquoc.jpg';
+        });
+    }
+
+    // Submit form bài viết
+    const newsForm = document.getElementById('news-form');
+    if (newsForm) {
+        newsForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!adminService.hasPermission('news_manage')) {
+                showToast('Bạn không có quyền lưu bài viết!', 'warning');
+                return;
+            }
+
+            const idVal = document.getElementById('news-id').value;
+            const newsData = {
+                id: idVal ? parseInt(idVal, 10) : null,
+                title: document.getElementById('news-title').value.trim(),
+                category: document.getElementById('news-category').value,
+                author: document.getElementById('news-author').value.trim(),
+                thumbnail_url: document.getElementById('news-thumbnail').value.trim(),
+                summary: document.getElementById('news-summary').value.trim(),
+                content: document.getElementById('news-content').value.trim(),
+                published_at: document.getElementById('news-date').value || new Date().toISOString().split('T')[0],
+                status: document.getElementById('news-status').value,
+                is_featured: document.getElementById('news-featured').checked
+            };
+
+            try {
+                await newsService.saveNews(newsData);
+                showToast(newsData.id ? 'Đã cập nhật bài viết thành công!' : 'Đã đăng bài viết mới thành công!', 'success');
+                document.getElementById('news-modal')?.classList.remove('show');
+                await loadNews();
+            } catch (err) {
+                console.error('Lỗi lưu bài viết:', err);
+                showToast(err.message || 'Lỗi khi lưu bài viết!', 'error');
+            }
+        });
+    }
+}
+
+async function loadNews() {
+    try {
+        // Cập nhật thống kê CMS
+        const stats = await newsService.getCmsStats();
+        const statTotal = document.getElementById('stat-news-total');
+        const statPub = document.getElementById('stat-news-published');
+        const statDraft = document.getElementById('stat-news-draft');
+        const statViews = document.getElementById('stat-news-views');
+
+        if (statTotal) statTotal.textContent = stats.total;
+        if (statPub) statPub.textContent = stats.published;
+        if (statDraft) statDraft.textContent = stats.draft;
+        if (statViews) statViews.textContent = (stats.views || 0).toLocaleString('vi-VN');
+
+        const search = document.getElementById('news-search-input')?.value || '';
+        const category = document.getElementById('news-filter-category')?.value || 'all';
+        const status = document.getElementById('news-filter-status')?.value || 'all';
+
+        const result = await newsService.getAllNews({
+            search,
+            category,
+            status,
+            limit: 100
+        });
+
+        const tbody = document.getElementById('news-table-tbody');
+        if (!tbody) return;
+
+        if (result.items.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="10" class="text-center text-muted" style="padding: 28px;">Không tìm thấy bài viết nào phù hợp tiêu chí.</td></tr>`;
+            return;
+        }
+
+        const canManage = adminService.hasPermission('news_manage');
+
+        tbody.innerHTML = result.items.map(n => `
+            <tr>
+                <td><strong>#${n.id}</strong></td>
+                <td>
+                    <img src="${n.thumbnail_url}" alt="${n.title}" style="width: 52px; height: 35px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1;" onerror="this.src='images/tours/tour-phuquoc.jpg';">
+                </td>
+                <td>
+                    <div style="font-weight: 700; color: #1e293b; max-width: 280px; line-height: 1.35;">${n.title}</div>
+                    <small style="color: #64748b; font-size: 11px;">/${n.slug}</small>
+                </td>
+                <td>
+                    <span class="badge ${n.category === 'Khuyến mãi' ? 'badge-primary' : n.category === 'Tin Vietjet' ? 'badge-business' : 'badge-dark'}">
+                        ${n.category}
+                    </span>
+                </td>
+                <td style="font-size: 13px; color: #475569;">${n.author}</td>
+                <td class="text-center">
+                    <button type="button" class="btn-toggle-featured" data-id="${n.id}" title="${n.is_featured ? 'Bỏ nổi bật' : 'Đặt làm nổi bật'}" style="background: none; border: none; font-size: 18px; cursor: ${canManage ? 'pointer' : 'default'};">
+                        ${n.is_featured ? '⭐' : '☆'}
+                    </button>
+                </td>
+                <td class="text-center" style="font-weight: 700; color: #0284c7;">
+                    ${(n.views_count || 0).toLocaleString('vi-VN')}
+                </td>
+                <td>
+                    <span class="badge ${n.status === 'PUBLISHED' ? 'badge-success' : 'badge-warning'}">
+                        ${n.status === 'PUBLISHED' ? '● Đã Xuất Bản' : '◌ Bản Nháp'}
+                    </span>
+                </td>
+                <td style="font-size: 12px; color: #64748b;">${n.published_at || 'Mới đây'}</td>
+                <td class="text-center">
+                    <div class="flex gap-1 justify-center">
+                        <a href="news-detail.html?id=${n.id}" target="_blank" class="btn-icon" title="Xem trên website" style="display: flex; align-items: center; justify-content: center; text-decoration: none;">👁️</a>
+                        ${canManage ? `
+                            <button class="btn-icon edit btn-edit-news" data-id="${n.id}" title="Sửa bài viết">✏️</button>
+                            <button class="btn-icon delete btn-delete-news" data-id="${n.id}" title="Xóa bài viết">🗑️</button>
+                        ` : ''}
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+
+        // Gắn sự kiện sửa / xóa / nổi bật
+        if (canManage) {
+            document.querySelectorAll('.btn-edit-news').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const id = parseInt(btn.dataset.id, 10);
+                    const news = await newsService.getNewsById(id);
+                    if (news) openNewsModal(news);
+                });
+            });
+
+            document.querySelectorAll('.btn-delete-news').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const id = parseInt(btn.dataset.id, 10);
+                    if (confirm('Bạn có chắc chắn muốn xóa bài viết này? Hành động này không thể hoàn tác.')) {
+                        await newsService.deleteNews(id);
+                        showToast('Đã xóa bài viết thành công!', 'success');
+                        await loadNews();
+                    }
+                });
+            });
+
+            document.querySelectorAll('.btn-toggle-featured').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const id = parseInt(btn.dataset.id, 10);
+                    await newsService.toggleFeatured(id);
+                    showToast('Đã cập nhật cờ nổi bật!', 'success');
+                    await loadNews();
+                });
+            });
+        }
+    } catch (e) {
+        console.error('Lỗi load news CMS:', e);
+    }
+}
+
+function openNewsModal(news = null) {
+    const modal = document.getElementById('news-modal');
+    const form = document.getElementById('news-form');
+    const titleEl = document.getElementById('news-modal-title');
+    const thumbPreview = document.getElementById('news-thumb-preview');
+    if (!modal || !form) return;
+
+    form.reset();
+
+    if (news) {
+        if (titleEl) titleEl.textContent = `Chỉnh Sửa Bài Viết #${news.id}`;
+        document.getElementById('news-id').value = news.id;
+        document.getElementById('news-title').value = news.title;
+        document.getElementById('news-category').value = news.category;
+        document.getElementById('news-author').value = news.author;
+        document.getElementById('news-thumbnail').value = news.thumbnail_url;
+        document.getElementById('news-summary').value = news.summary;
+        document.getElementById('news-content').value = news.content;
+        document.getElementById('news-date').value = news.published_at;
+        document.getElementById('news-status').value = news.status;
+        document.getElementById('news-featured').checked = news.is_featured === 1;
+
+        if (thumbPreview) thumbPreview.src = news.thumbnail_url;
+    } else {
+        if (titleEl) titleEl.textContent = 'Soạn Bài Viết Mới (CMS)';
+        document.getElementById('news-id').value = '';
+        document.getElementById('news-author').value = 'Ban Biên Tập Vietjet';
+        document.getElementById('news-thumbnail').value = 'images/tours/tour-phuquoc.jpg';
+        document.getElementById('news-date').value = new Date().toISOString().split('T')[0];
+        document.getElementById('news-status').value = 'PUBLISHED';
+        document.getElementById('news-featured').checked = true;
+
+        if (thumbPreview) thumbPreview.src = 'images/tours/tour-phuquoc.jpg';
+    }
+
+    modal.classList.add('show');
 }

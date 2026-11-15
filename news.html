@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin Tức & Cẩm Nang Du Lịch - Vietjet Travel Portal</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/news.css">
+    <!-- SQLite WebAssembly CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+</head>
+<body>
+
+    <!-- Header dùng chung -->
+    <header id="site-header"></header>
+
+    <main class="news-page-wrapper">
+        <!-- Hero Banner Tin Tức -->
+        <section class="news-hero-section">
+            <div class="container news-hero-content">
+                <span class="news-hero-badge">CẨM NANG & KHUYẾN MÃI</span>
+                <h1>Tin Tức Hàng Không & Cẩm Nang Du Lịch</h1>
+                <p>Cập nhật những chương trình ưu đãi vé máy bay mới nhất, kinh nghiệm du lịch khám phá và tin tức nổi bật từ Vietjet</p>
+                
+                <!-- Thanh tìm kiếm nhanh -->
+                <div class="news-search-bar-wrap">
+                    <input type="text" id="public-news-search" placeholder="Tìm kiếm bài viết, cẩm nang, điểm đến...">
+                    <button type="button" id="btn-public-search-news" class="btn btn-primary">Tìm Kiếm</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="container news-main-container">
+            <!-- Thanh lọc danh mục Tabs -->
+            <div class="news-filter-tabs-row">
+                <div class="news-category-pills" id="news-category-tabs">
+                    <button type="button" class="category-pill-btn active" data-category="all">Tất Cả</button>
+                    <button type="button" class="category-pill-btn" data-category="Khuyến mãi">🎁 Khuyến Mãi</button>
+                    <button type="button" class="category-pill-btn" data-category="Cẩm nang du lịch">🎒 Cẩm Nang Du Lịch</button>
+                    <button type="button" class="category-pill-btn" data-category="Tin Vietjet">✈️ Tin Vietjet</button>
+                    <button type="button" class="category-pill-btn" data-category="Điểm đến">🏖️ Điểm Đến</button>
+                </div>
+
+                <div class="news-sort-box">
+                    <select id="news-sort-select" class="form-select form-select-sm">
+                        <option value="latest">Mới nhất</option>
+                        <option value="views_desc">Xem nhiều nhất</option>
+                        <option value="oldest">Cũ nhất</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Khối 1: Tin Nổi Bật (Featured Articles) -->
+            <section id="news-featured-section" class="news-featured-section">
+                <div class="section-sub-header">
+                    <h2>⭐ Tin Tức Nổi Bật</h2>
+                    <p>Những thông tin nóng hổi và cẩm nang hữu ích nhất dành cho bạn</p>
+                </div>
+                <div id="featured-news-grid" class="featured-news-grid">
+                    <!-- Render động -->
+                </div>
+            </section>
+
+            <!-- Khối 2: Toàn bộ danh sách bài viết -->
+            <section class="all-news-section">
+                <div class="section-sub-header flex justify-between items-center">
+                    <div>
+                        <h2>Danh Sách Bài Viết</h2>
+                        <span id="news-total-count" style="color: #64748b; font-size: 13px;">Đang tải bài viết...</span>
+                    </div>
+                </div>
+
+                <div id="all-news-grid" class="news-card-grid">
+                    <!-- Render động -->
+                </div>
+
+                <!-- Empty state khi không tìm thấy kết quả -->
+                <div id="news-empty-state" class="text-center d-none" style="padding: 60px 20px;">
+                    <div style="font-size: 48px; margin-bottom: 12px;">🔍</div>
+                    <h3>Không tìm thấy bài viết nào</h3>
+                    <p style="color: #64748b; margin: 8px 0 20px;">Quý khách vui lòng thử tìm kiếm bằng từ khóa khác hoặc chọn danh mục khác.</p>
+                    <button type="button" id="btn-reset-news-search" class="btn btn-outline">Xem Tất Cả Bài Viết</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer dùng chung -->
+    <footer id="site-footer"></footer>
+
+    <!-- Script điều khiển -->
+    <script type="module" src="js/pages/news.js"></script>
+</body>
+</html>

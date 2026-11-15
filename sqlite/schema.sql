@@ -147,3 +147,21 @@ CREATE TABLE IF NOT EXISTS admin_users (
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (role_id) REFERENCES admin_roles(id)
 );
+
+-- 12. Bảng Tin Tức & Cẩm Nang Du Lịch (News & Articles)
+CREATE TABLE IF NOT EXISTS news (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    slug TEXT UNIQUE NOT NULL,
+    category TEXT NOT NULL DEFAULT 'Khuyến mãi',
+    thumbnail_url TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    content TEXT NOT NULL,
+    author TEXT NOT NULL DEFAULT 'Ban Biên Tập Vietjet',
+    published_at DATE DEFAULT CURRENT_DATE,
+    is_featured INTEGER NOT NULL DEFAULT 0,
+    views_count INTEGER NOT NULL DEFAULT 0,
+    status TEXT NOT NULL DEFAULT 'PUBLISHED',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+

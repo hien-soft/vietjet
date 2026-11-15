@@ -3,6 +3,7 @@
  */
 import { flightService } from '../services/flightService.js';
 import { tourService } from '../services/tourService.js';
+import { newsService } from '../services/newsService.js';
 import { renderHeader } from '../components/header.js';
 import { renderFooter } from '../components/footer.js';
 
@@ -17,7 +18,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 3. Nạp 8 Tour du lịch nổi bật từ SQLite
     await loadFeaturedTours();
 
-    // 4. Nạp danh sách Hãng hàng không đối tác từ SQLite
+    // 4. Nạp Tin tức & cẩm nang nổi bật từ SQLite
+    await loadFeaturedNews();
+
+    // 5. Nạp danh sách Hãng hàng không đối tác từ SQLite
     await loadAirlinePartners();
 });
 
@@ -157,6 +161,75 @@ async function loadFeaturedTours() {
     } catch (err) {
         console.error('Lỗi khi nạp 8 tour nổi bật:', err);
     }
+}
+
+async function loadFeaturedNews() {
+    const container = document.getElementById('home-featured-news-list');
+    if (!container) return;
+
+    try {
+        const newsItems = await newsService.getFeaturedNews(3);
+        if (!newsItems || newsItems.length === 0) {
+            container.innerHTML = `<p class="text-muted text-center" style="grid-column: span 3;">Đang cập nhật tin tức...</p>`;
+            return;
+        }
+
+        container.innerHTML = newsItems.map(item => {
+            const dateStr = formatDate(item.published_at);
+            const detailUrl = `news-detail.html?id=${item.id}&slug=${encodeURIComponent(item.slug || '')}`;
+            const badgeClass = getCategoryBadgeClass(item.category);
+
+            return `
+                <article class="news-card">
+                    <div class="news-thumb-box">
+                        <a href="${detailUrl}">
+                            <img src="${item.thumbnail_url}" alt="${item.title}" loading="lazy" onerror="this.onerror=null; this.src='images/plane.jpg';" />
+                        </a>
+                        <div style="position: absolute; top: 10px; left: 10px; z-index: 2;">
+                            <span class="badge ${badgeClass}">${item.category}</span>
+                        </div>
+                    </div>
+                    <div class="news-card-body">
+                        <div class="news-card-meta">
+                            <span>📅 ${dateStr}</span>
+                            <span>👁️ ${item.views_count || 0} lượt</span>
+                        </div>
+                        <h3 class="news-card-title">
+                            <a href="${detailUrl}" style="color: inherit; text-decoration: none;">${item.title}</a>
+                        </h3>
+                        <p class="news-card-summary">
+                            ${item.summary || ''}
+                        </p>
+                        <div style="margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--color-border);">
+                            <a href="${detailUrl}" class="news-read-more-link">
+                                Đọc chi tiết <span>→</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }).join('');
+    } catch (err) {
+        console.error('Lỗi khi nạp tin tức nổi bật:', err);
+        container.innerHTML = `<p class="text-muted text-center" style="grid-column: span 3;">Không thể nạp tin tức.</p>`;
+    }
+}
+
+function getCategoryBadgeClass(category) {
+    switch (category) {
+        case 'Khuyến mãi': return 'badge-primary-gradient';
+        case 'Cẩm nang du lịch': return 'badge-eco';
+        case 'Tin Vietjet': return 'badge-business';
+        case 'Điểm đến': return 'badge-purple';
+        default: return 'badge-primary';
+    }
+}
+
+function formatDate(dateStr) {
+    if (!dateStr) return '';
+    const parts = dateStr.split('-');
+    if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    return dateStr;
 }
 
 async function loadAirlinePartners() {

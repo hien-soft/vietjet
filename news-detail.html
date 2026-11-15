@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Bài Viết - Vietjet Travel</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/news.css">
+    <!-- SQLite WebAssembly CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+</head>
+<body>
+
+    <!-- Header dùng chung -->
+    <header id="site-header"></header>
+
+    <main class="news-detail-wrapper">
+        <div class="container">
+            <!-- Breadcrumbs -->
+            <nav class="news-breadcrumbs">
+                <a href="index.html">Trang Chủ</a>
+                <span>›</span>
+                <a href="news.html">Tin Tức & Cẩm Nang</a>
+                <span>›</span>
+                <span id="breadcrumb-title" class="current-crumb">Đang tải...</span>
+            </nav>
+
+            <div class="news-detail-layout">
+                <!-- CỘT NỘI DUNG CHÍNH (BÊN TRÁI) -->
+                <article class="news-article-card" id="news-article-content">
+                    <div class="text-center" style="padding: 60px 0;">
+                        <p style="color: #64748b;">Đang tải nội dung bài viết từ CSDL SQLite...</p>
+                    </div>
+                </article>
+
+                <!-- CỘT SIDEBAR (BÊN PHẢI) -->
+                <aside class="news-sidebar">
+                    <!-- Widget Bài viết liên quan -->
+                    <div class="news-sidebar-box">
+                        <h3 class="sidebar-box-title">Bài Viết Mới Nhất</h3>
+                        <div id="sidebar-related-news" class="sidebar-news-list">
+                            <!-- Render bài viết liên quan -->
+                        </div>
+                    </div>
+
+                    <!-- Widget Đặt vé máy bay Vietjet -->
+                    <div class="news-sidebar-banner">
+                        <div class="sidebar-banner-content">
+                            <span class="banner-badge">ƯU ĐÃI ĐỘC QUYỀN</span>
+                            <h4>Bay Khắp Thế Giới Cùng Vietjet</h4>
+                            <p>Săn vé máy bay giá tốt mỗi ngày chỉ từ 0đ tại Vietjet Travel Portal</p>
+                            <a href="flights.html" class="btn btn-primary w-full" style="box-shadow: 0 4px 12px rgba(238,29,35,0.4);">
+                                ✈️ Tìm Chuyến Bay Ngay
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Widget Tour du lịch trọn gói -->
+                    <div class="news-sidebar-banner banner-tour">
+                        <div class="sidebar-banner-content">
+                            <span class="banner-badge badge-gold">TOUR TRỌN GÓI</span>
+                            <h4>Tour Du Lịch Cao Cấp 2026</h4>
+                            <p>Khám phá Phú Quốc, Đà Nẵng, Bangkok, Tokyo với dịch vụ chuẩn 4-5 sao</p>
+                            <a href="tours.html" class="btn btn-outline w-full" style="background: #ffffff;">
+                                🏖️ Khám Phá Các Tour
+                            </a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer dùng chung -->
+    <footer id="site-footer"></footer>
+
+    <!-- Script điều khiển -->
+    <script type="module" src="js/pages/news-detail.js"></script>
+</body>
+</html>
